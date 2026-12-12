@@ -1,0 +1,73 @@
+---
+layout: default
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "dateModified": {{ page.updated | jsonify }},
+  "author": {
+    "@type": "Organization",
+    "name": "Solo Traveler"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Solo Traveler",
+    "url": "https://www.solotraveler.org"
+  }
+}
+</script>
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Knowledge Base</a> &rsaquo;
+      <a href="{{ '/topics/' | relative_url }}">{{ page.category }}</a>
+    </nav>
+    <div class="st-guide-badges">
+      <span class="st-pill-badge badge-sky">{{ page.category }}</span>
+      <span class="st-pill-badge badge-neutral">{{ page.difficulty }}</span>
+      <span class="st-pill-badge badge-neutral">{{ page.read_time }}</span>
+    </div>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.summary }}</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container st-guide-layout">
+    <aside class="st-guide-sidebar">
+      <div class="st-sidebar-card">
+        <span class="st-kicker">ON THIS PAGE</span>
+        <ul class="st-toc-list" id="guideToc"></ul>
+      </div>
+
+      {% if page.related_tool_url %}
+        <div class="st-sidebar-card st-sidebar-highlight">
+          <span class="st-kicker-light">COMPANION TOOL</span>
+          <h3>Put this guide into practice</h3>
+          <p>Run your own numbers or generate a printable checklist in our tools hub.</p>
+          <a href="{{ page.related_tool_url }}" class="st-card-cta st-full-btn">{{ page.related_tool_label }} &rarr;</a>
+        </div>
+      {% endif %}
+    </aside>
+
+    <article class="st-guide-article" id="guideArticleBody">
+      <div class="st-guide-meta-bar">
+        <span>Updated {{ page.updated }}</span>
+        <span>&middot;</span>
+        <span>Reviewed by Solo Traveler Editorial</span>
+      </div>
+
+      {{ content }}
+
+      <div class="st-guide-footer-nav">
+        <a href="{{ '/' | relative_url }}" class="st-card-secondary-cta">&larr; Back to All Playbooks</a>
+        <a href="{{ '/glossary/' | relative_url }}" class="st-card-secondary-cta">Explore Solo Glossary &rarr;</a>
+      </div>
+    </article>
+  </div>
+</section>

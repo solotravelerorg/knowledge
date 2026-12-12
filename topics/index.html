@@ -1,0 +1,47 @@
+---
+layout: default
+title: "Browse Knowledge Base by Topic — Solo Traveler"
+description: "Explore all Solo Traveler playbooks organized by subject area: Getting Started, Money & Value, Safety & Logistics, Culture & Dining, and Packing."
+---
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Knowledge Base</a> &rsaquo;
+      <span>Topics</span>
+    </nav>
+    <h1>Browse Playbooks by Topic</h1>
+    <p>Structured reference guides grouped by stage of planning and on-trip execution.</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    {% assign categories = "Getting Started,Money & Value,Safety & Logistics,Culture & Dining,Packing & Gear" | split: "," %}
+    {% for cat in categories %}
+      <div class="st-topic-section">
+        <h2 class="st-topic-heading">{{ cat }}</h2>
+        <div class="st-guides-grid">
+          {% for guide in site.guides %}
+            {% if guide.category == cat %}
+              <article class="st-guide-card">
+                <div class="st-guide-card-top">
+                  <span class="st-pill-badge badge-neutral">{{ guide.difficulty }}</span>
+                  <span class="st-read-time">{{ guide.read_time }}</span>
+                </div>
+                <h3 class="st-guide-title">
+                  <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+                </h3>
+                <p class="st-guide-summary">{{ guide.summary }}</p>
+                <div class="st-guide-card-bottom">
+                  <span class="st-small">Updated {{ guide.updated }}</span>
+                  <a href="{{ guide.url | relative_url }}" class="st-card-cta">Read Playbook &rarr;</a>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

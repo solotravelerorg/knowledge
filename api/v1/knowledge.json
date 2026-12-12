@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /api/v1/knowledge.json
+---
+{
+  "meta": {
+    "source": "Solo Traveler Knowledge Base",
+    "url": "https://knowledge.solotraveler.org/api/v1/knowledge.json",
+    "guides_count": {{ site.guides | size }},
+    "glossary_count": {{ site.data.glossary | size }},
+    "updated_at": "{{ site.time | date: '%Y-%m-%d' }}"
+  },
+  "guides": [
+    {% for g in site.guides %}
+    {
+      "title": {{ g.title | jsonify }},
+      "url": "{{ site.url }}{{ g.url }}",
+      "category": {{ g.category | jsonify }},
+      "difficulty": {{ g.difficulty | jsonify }},
+      "read_time": {{ g.read_time | jsonify }},
+      "updated": {{ g.updated | jsonify }},
+      "summary": {{ g.summary | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "glossary": {{ site.data.glossary | jsonify }}
+}

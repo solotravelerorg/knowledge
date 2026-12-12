@@ -1,0 +1,109 @@
+---
+layout: default
+title: "Solo Traveler Knowledge Base — Playbooks, Safety & Field Guides"
+description: "Structured solo travel playbooks covering single supplements, safety protocols, first solo trips, dining alone, and one-bag packing."
+---
+
+<section class="st-hero">
+  <div class="st-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1A8FE3"/>
+          <stop offset="48%" stop-color="#276F9B"/>
+          <stop offset="82%" stop-color="#C86D3B"/>
+          <stop offset="100%" stop-color="#E68A3E"/>
+        </linearGradient>
+        <linearGradient id="dune1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0E2A47"/>
+          <stop offset="55%" stop-color="#263B52"/>
+          <stop offset="100%" stop-color="#6B4226"/>
+        </linearGradient>
+        <linearGradient id="dune2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0A1E36"/>
+          <stop offset="60%" stop-color="#1A2C42"/>
+          <stop offset="100%" stop-color="#4A2C18"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="360" fill="url(#skyGrad)"/>
+      <circle cx="1140" cy="115" r="95" fill="#F6AD55" opacity="0.22"/>
+      <path d="M0,210 Q320,165 680,215 T1440,185 L1440,360 L0,360 Z" fill="url(#dune1)" opacity="0.88"/>
+      <path d="M0,255 Q420,215 860,260 T1440,225 L1440,360 L0,360 Z" fill="url(#dune2)"/>
+      <path d="M0,295 Q540,265 1020,305 T1440,280 L1440,360 L0,360 Z" fill="#08172B"/>
+    </svg>
+  </div>
+
+  <div class="st-container st-hero-content">
+    <h1>Field-tested playbooks &amp; reference guides for traveling alone.</h1>
+    <p class="st-hero-sub">Clear, structured answers on beating single supplements, arrival safety, dining solo, and one-bag logistics.</p>
+
+    <div class="st-search-bar" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="kbSearchInput" placeholder="Search playbooks (e.g., single supplement, safety, dining, carry-on)..." aria-label="Search knowledge base">
+    </div>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    <div class="st-section-bar">
+      <span class="st-kicker">ESSENTIAL PLAYBOOKS (<span id="kbVisibleCount">{{ site.guides | size }}</span>)</span>
+      <span class="st-kicker-stats">Structured checklists &middot; Updated for 2026</span>
+    </div>
+
+    <div class="st-category-pills" role="tablist" aria-label="Filter playbooks by topic">
+      <button type="button" class="st-cat-pill active" data-topic="all">All Playbooks</button>
+      <button type="button" class="st-cat-pill" data-topic="Getting Started">Getting Started</button>
+      <button type="button" class="st-cat-pill" data-topic="Money & Value">Money &amp; Value</button>
+      <button type="button" class="st-cat-pill" data-topic="Safety & Logistics">Safety &amp; Logistics</button>
+      <button type="button" class="st-cat-pill" data-topic="Culture & Dining">Culture &amp; Dining</button>
+      <button type="button" class="st-cat-pill" data-topic="Packing & Gear">Packing &amp; Gear</button>
+    </div>
+
+    <div class="st-guides-grid" id="kbGuidesGrid">
+      {% for guide in site.guides %}
+        <article class="st-guide-card"
+                 data-topic="{{ guide.category }}"
+                 data-search="{{ guide.title | downcase }} {{ guide.summary | downcase }} {{ guide.category | downcase }}">
+          <div class="st-guide-card-top">
+            <span class="st-pill-badge badge-sky">{{ guide.category }}</span>
+            <span class="st-read-time">{{ guide.read_time }}</span>
+          </div>
+
+          <h2 class="st-guide-title">
+            <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+          </h2>
+
+          <p class="st-guide-summary">{{ guide.summary }}</p>
+
+          <div class="st-guide-card-bottom">
+            <span class="st-difficulty-tag">{{ guide.difficulty }}</span>
+            <a href="{{ guide.url | relative_url }}" class="st-card-cta">Read Playbook &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="st-empty-state hidden" id="kbEmptyState">
+      <h3>No matching playbooks found</h3>
+      <p>Try clearing your search term or browse the <a href="{{ '/glossary/' | relative_url }}">Solo Travel Glossary</a>.</p>
+    </div>
+
+    <div class="st-glossary-preview">
+      <div class="st-section-bar">
+        <span class="st-kicker">QUICK TERMINOLOGY REFERENCE</span>
+        <a href="{{ '/glossary/' | relative_url }}" class="st-link-action">View Full Glossary ({{ site.data.glossary | size }} Terms) &rarr;</a>
+      </div>
+
+      <div class="st-glossary-mini-grid">
+        {% for item in site.data.glossary limit:4 %}
+          <div class="st-glossary-mini-card">
+            <span class="st-kicker-light">{{ item.category }}</span>
+            <h3>{{ item.term }}</h3>
+            <p>{{ item.definition }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+[
+  {
+    "term": "Single Supplement",
+    "category": "Pricing & Booking",
+    "definition": "An extra fee charged by tour operators, cruise lines, and hotels when one person occupies a room or cabin priced on a twin-share (double-occupancy) basis.",
+    "benchmark": "Solo Traveler flags trips with 0% (waived) or \u226415% single supplements."
+  },
+  {
+    "term": "Twin-Share / Double Occupancy Rate",
+    "category": "Pricing & Booking",
+    "definition": "The advertised per-person base price assuming two travelers split the cost of one standard room or cabin.",
+    "benchmark": "Always ask whether taxes and port fees are included before calculating the supplement percentage."
+  },
+  {
+    "term": "Guaranteed Roommate Match",
+    "category": "Pricing & Booking",
+    "definition": "An operator policy where solo travelers willing to share a twin room with another solo traveler of the same gender pay the twin-share rate even if no roommate is found.",
+    "benchmark": "Verify whether the policy guarantees no last-minute surcharge if the group has an odd number of solo guests."
+  },
+  {
+    "term": "Solo-Dedicated Departure",
+    "category": "Group Travel",
+    "definition": "A scheduled tour or river cruise sailing reserved exclusively for solo travelers, where every guest receives a private room or cabin at a single all-in fare.",
+    "benchmark": "Eliminates couples-heavy group dynamics and awkward seating arrangements."
+  },
+  {
+    "term": "Studio Cabin (Solo Stateroom)",
+    "category": "Cruising",
+    "definition": "Purpose-built single-occupancy cruise cabins (found on lines such as Norwegian, Holland America, Cunard, and Celebrity) priced without a double-occupancy penalty.",
+    "benchmark": "Compare square footage and total fare against a standard balcony cabin with a waived supplement promo."
+  },
+  {
+    "term": "Arrival-Night Protocol",
+    "category": "Safety & Logistics",
+    "definition": "A solo travel rule ensuring flights land in daylight when possible, first-night accommodation is pre-booked, and official airport transit is arranged before landing.",
+    "benchmark": "Reduces fatigue-driven decision errors in unfamiliar transit hubs."
+  },
+  {
+    "term": "Two-Wallet Financial Redundancy",
+    "category": "Safety & Logistics",
+    "definition": "Splitting primary and backup debit/credit cards plus emergency local currency across two separate bags or hidden pouches so a single lost wallet never strands you.",
+    "benchmark": "Keep a photo of card customer-service international collect numbers offline."
+  },
+  {
+    "term": "ICE Card (In Case of Emergency)",
+    "category": "Safety & Logistics",
+    "definition": "A physical wallet card listing emergency contacts, blood type/allergies, travel insurance policy numbers, and 24/7 medical assistance collect phone lines.",
+    "benchmark": "Generate a printable card in seconds at tools.solotraveler.org/tools/safety-readiness/."
+  }
+]

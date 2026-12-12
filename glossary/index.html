@@ -1,0 +1,39 @@
+---
+layout: default
+title: "Solo Travel Glossary — Industry Terms & Benchmarks"
+description: "Definitions and Solo Traveler benchmarks for single supplements, twin-share rates, studio cabins, guaranteed roommate matching, and ICE cards."
+---
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Knowledge Base</a> &rsaquo;
+      <span>Glossary</span>
+    </nav>
+    <h1>Solo Travel Glossary &amp; Benchmarks</h1>
+    <p>Decode tour operator pricing terms, cruise cabin classifications, and solo safety standards.</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    <div class="st-glossary-filter-bar">
+      <input type="search" id="glossarySearch" placeholder="Filter glossary terms (e.g., studio cabin, twin-share, ICE)..." aria-label="Filter glossary terms">
+    </div>
+
+    <div class="st-glossary-list" id="glossaryList">
+      {% for item in site.data.glossary %}
+        <article class="st-glossary-entry" data-search="{{ item.term | downcase }} {{ item.definition | downcase }} {{ item.category | downcase }}">
+          <div class="st-glossary-entry-head">
+            <h2>{{ item.term }}</h2>
+            <span class="st-pill-badge badge-sky">{{ item.category }}</span>
+          </div>
+          <p class="st-glossary-def">{{ item.definition }}</p>
+          <div class="st-glossary-benchmark">
+            <strong>Solo Traveler Standard:</strong> {{ item.benchmark }}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
